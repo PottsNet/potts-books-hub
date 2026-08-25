@@ -1,0 +1,23 @@
+{
+  "name": "pottsnet/potts-books-hub",
+  "description": "A webtrees navigation module that groups enabled Potts book modules under one Books dropdown.",
+  "type": "webtrees-module",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/PottsNet/potts-books-hub",
+  "keywords": [
+    "genealogy",
+    "webtrees",
+    "webtrees-module"
+  ],
+  "authors": [
+    {
+      "name": "Jason Potts"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/PottsNet/potts-books-hub/issues"
+  },
+  "require": {
+    "php": ">=8.3"
+  }
+}
