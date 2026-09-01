@@ -2,7 +2,7 @@
 
 Potts Books Hub is a lightweight navigation module for webtrees 2.2.x. It combines supported Potts book modules under one **Books** dropdown while leaving each book module independent.
 
-Current version: **1.0.0**
+Current version: **1.0.1**
 
 ## Supported book modules
 
@@ -23,7 +23,9 @@ Only supported modules that webtrees currently considers enabled are shown.
 - does not alter genealogy data, generated books, book settings or stored content
 - does not create a PHP dependency between the book modules
 
-The hub uses its own small redirect route for each menu entry. Version 1.0.0 supports both pretty URLs and webtrees installations that use `index.php?route=...` URLs.
+The hub uses its own small redirect route for each menu entry. Version 1.0.1 supports both pretty URLs and webtrees installations that use `index.php?route=...` URLs.
+
+Version 1.0.1 also tightens menu suppression so only the actual companion book-module menu items are hidden. This prevents unrelated webtrees navigation items from disappearing when a Family Books route is present in the current URL context.
 
 ## Requirements
 
@@ -33,7 +35,7 @@ The hub uses its own small redirect route for each menu entry. Version 1.0.0 sup
 
 ## Installation
 
-1. Download `potts_books_hub-1.0.0.zip` from the GitHub release assets.
+1. Download `potts_books_hub-1.0.1.zip` from the GitHub release assets.
 2. Extract the ZIP.
 3. Upload the `potts_books_hub` folder to the webtrees `modules_v4` directory so the installed path is exactly:
 
@@ -55,7 +57,7 @@ The module stores no genealogy data and has no module-specific database schema, 
 
 Potts Books Hub is designed for webtrees 2.2.x and has been structured to work independently of the active theme.
 
-It uses module-specific selectors first and a short-lived route-based navigation cleanup as a fallback. The fallback is restricted to header and navigation areas so matching links in ordinary page content are not hidden.
+It uses module-specific selectors first and a short-lived route-based navigation cleanup as a fallback. The fallback now verifies that a matching link belongs to one of the three companion book-module menu items before hiding it, avoiding accidental suppression of unrelated navigation links. Direct Potts Modern menu-class variants are also recognised.
 
 Test the module with your active theme after installation, particularly if the theme substantially changes webtrees navigation markup.
 

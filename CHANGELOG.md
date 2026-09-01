@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 — 2 September 2026
+
+- Fixed the Books Hub menu-suppression script hiding unrelated webtrees navigation items while viewing the Family Books route.
+- Restricted JavaScript suppression to menu items whose CSS class identifies one of the three companion book modules.
+- Added direct Potts Modern menu-class selectors so the individual book-module entries can be hidden without relying on broad route matching.
+- Preserved the single Books dropdown while leaving Charts, Lists, Calendar, Reports, Search, account controls and other navigation untouched.
+- Retained the 1.0.0 redirect handling for both pretty URLs and `index.php?route=...` installations.
+
 ## 1.0.0 — 25 August 2026
 
 First stable release.

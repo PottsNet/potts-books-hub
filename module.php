@@ -23,7 +23,7 @@ return new class extends AbstractModule implements ModuleCustomInterface, Module
     use ModuleMenuTrait;
     use ModuleGlobalTrait;
 
-    private const CUSTOM_VERSION = '1.0.0';
+    private const CUSTOM_VERSION = '1.0.1';
     private const ROUTE_URL = '/tree/{tree}/potts-books-hub/{book}';
     private const GITHUB_REPO_URL = 'https://github.com/PottsNet/potts-books-hub';
     private const LATEST_VERSION_URL = 'https://raw.githubusercontent.com/PottsNet/potts-books-hub/main/latest-version.txt';
@@ -170,7 +170,19 @@ return new class extends AbstractModule implements ModuleCustomInterface, Module
 .menu-list-item-potts-descendant-story-book,
 .menu-list-item-_potts-descendant-story-book_,
 .menu-list-item-potts_descendant_story_book,
-.menu-list-item-_potts_descendant_story_book_ {
+.menu-list-item-_potts_descendant_story_book_,
+.potts-family-books,
+._potts-family-books_,
+.potts_family_books,
+._potts_family_books_,
+.potts-narrative-ancestor-book,
+._potts-narrative-ancestor-book_,
+.potts_narrative_ancestor_book,
+._potts_narrative_ancestor_book_,
+.potts-descendant-story-book,
+._potts-descendant-story-book_,
+.potts_descendant_story_book,
+._potts_descendant_story_book_ {
     display: none !important;
 }
 
@@ -238,11 +250,32 @@ return new class extends AbstractModule implements ModuleCustomInterface, Module
                 return;
             }
 
+            // Only suppress the direct top-level menu item for one of the
+            // companion book modules.  Do not hide unrelated menu entries that
+            // happen to carry the current family-books route in a query string.
             const item = link.closest('li, .menu-list-item, [class*="menu-list-item"]');
-            if (item) {
-                item.style.setProperty('display', 'none', 'important');
-                item.setAttribute('data-potts-books-hub-hidden', '1');
+            if (!item) {
+                return;
             }
+
+            const classes = String(item.className || '').toLowerCase();
+            const directModuleItem = [
+                'potts-family-books',
+                'potts_family_books',
+                'potts-narrative-ancestor-book',
+                'potts_narrative_ancestor_book',
+                'potts-descendant-story-book',
+                'potts_descendant_story_book'
+            ].some(function (name) {
+                return classes.indexOf(name) !== -1;
+            });
+
+            if (!directModuleItem) {
+                return;
+            }
+
+            item.style.setProperty('display', 'none', 'important');
+            item.setAttribute('data-potts-books-hub-hidden', '1');
         });
     }
 
